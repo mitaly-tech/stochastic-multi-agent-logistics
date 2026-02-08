@@ -59,7 +59,7 @@ The project follows a **Modular Micro-Architecture** to ensure high maintainabil
 
 ---
 
-## 🧠 Strategic Decision Log (Interview Prep)
+## 🧠 Strategic Decision Log 
 * **Decoupled Logic**: "By separating the traffic logic from the solver, we can upgrade our weather data source (e.g., connecting to a live API) without ever touching the optimization code."
 * **Risk-Averse Routing**: "The 6-hour shift limit isn't just a number; it's a risk mitigation strategy. If one vehicle breaks down, the workload is distributed across the fleet rather than a single point of failure."
 * **Economic Alignment**: "The objective function aligns with the P&L (Profit and Loss). We don't just optimize for distance; we optimize for the total cost of the delivery lifecycle."
@@ -77,3 +77,22 @@ Below is a screenshot of the system successfully calculating a multi-agent route
 * **Market Fuel Multiplier**: 1.03
 * **Active Fleet**: 3 / 25 Vehicles (Triggered by 360-min time constraint)
 * **Total Objective Cost**: 746 (Includes fuel, risk, and perishability penalties)
+
+
+## ⚙️ Environment Setup
+Follow these instructions to configure your local environment and initialize the optimization engine:
+
+**Step 1: Create a Virtual Environment**
+Isolated environment to prevent dependency conflicts.
+```bash
+python -m venv .venv
+
+# On Windows:
+.venv\Scripts\activate
+
+# On macOS/Linux:
+source .venv/bin/activate
+
+pip install -r requirements.txt
+
+python main.py
